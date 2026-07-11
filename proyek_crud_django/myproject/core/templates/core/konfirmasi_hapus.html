@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Hapus Data Alumni</title>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full">
+      <h2 class="text-xl font-bold text-red-600 mb-4">Konfirmasi Hapus</h2>
+
+      <p class="text-gray-600 mb-6">
+        Apakah Anda yakin ingin menghapus data alumni
+        <strong>{{ obj.nama }}</strong>?
+        <br />
+        Tindakan ini tidak dapat dibatalkan.
+      </p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="flex space-x-4">
+          <button
+            type="submit"
+            class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 w-full transition"
+          >
+            Ya, Hapus
+          </button>
+
+          <a
+            href="{% url 'list_alumni' %}"
+            class="bg-gray-200 text-gray-700 text-center px-4 py-2 rounded hover:bg-gray-300 w-full transition"
+          >
+            Batal
+          </a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Sistem CRUD Alumni</title>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <div class="max-w-7xl mx-auto bg-white p-6 rounded-lg shadow-md">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">Daftar Alumni</h1>
+        <a
+          href="{% url 'tambah_alumni' %}"
+          class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+        >
+          + Tambah Alumni
+        </a>
+      </div>
+
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-gray-50 border-b">
+            <th class="p-3">NIM</th>
+            <th class="p-3">Nama</th>
+            <th class="p-3">Program Studi</th>
+            <th class="p-3">Tahun Lulus</th>
+            <th class="p-3">Pekerjaan</th>
+            <th class="p-3">Email</th>
+            <th class="p-3">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in alumni_list %}
+          <tr class="border-b hover:bg-gray-50">
+            <td class="p-3">{{ a.nim }}</td>
+            <td class="p-3">{{ a.nama }}</td>
+            <td class="p-3">{{ a.program_studi }}</td>
+            <td class="p-3">{{ a.tahun_lulus }}</td>
+            <td class="p-3">{{ a.pekerjaan }}</td>
+            <td class="p-3">{{ a.email }}</td>
+            <td class="p-3">
+              <a
+                href="{% url 'edit_alumni' a.pk %}"
+                class="text-yellow-600 mr-2 hover:underline"
+              >
+                Edit
+              </a>
+              <a
+                href="{% url 'hapus_alumni' a.pk %}"
+                class="text-red-600 hover:underline"
+              >
+                Hapus
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" class="p-4 text-center text-gray-500">
+              Data alumni belum tersedia.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
